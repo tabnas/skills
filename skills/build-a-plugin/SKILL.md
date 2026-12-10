@@ -169,7 +169,9 @@ Two dev layouts, both green:
   a `go.work` covering the sibling modules — the link graph is derived from
   each repo's `ts/package.json` and `go/go.mod`, no tracked file is edited,
   and re-running it is idempotent. That is how you build against sibling
-  working trees instead of the registry.
+  working trees instead of the registry, for local work only: nothing it
+  links is committed, CI builds as the isolated layout does, and a test
+  passed against sibling trees says nothing of what a consumer installs.
 
 ## Gotchas that cost time
 
